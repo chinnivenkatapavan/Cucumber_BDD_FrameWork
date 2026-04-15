@@ -5,9 +5,12 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 
+import java.time.Duration;
+
 public class BasePage {
 
     protected static ThreadLocal<WebDriver> driver = new ThreadLocal<>();
+
 
     public void setDriver(String browser, String url) {
         WebDriver webdriver = switch (browser.toLowerCase()) {
@@ -16,9 +19,11 @@ public class BasePage {
             case "firefox" -> new FirefoxDriver();
             default -> throw new IllegalArgumentException("Browser not supported");
         };
-        webdriver.get(url);
-        webdriver.manage().window().maximize();
         driver.set(webdriver);
+        getDriver().get(url);
+        getDriver().manage().window().maximize();
+        getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
+
     }
 
 
