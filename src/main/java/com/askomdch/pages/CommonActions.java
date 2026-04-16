@@ -33,6 +33,10 @@ public class CommonActions {
         return driver.findElement(by).getText();
     }
 
+    public String getTitlePage(){
+        return driver.getTitle();
+    }
+
 
 
 }
